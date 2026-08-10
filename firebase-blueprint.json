@@ -1,0 +1,361 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Educational course offered by AEI Paraná",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the course" },
+        "category": { "type": "string", "enum": ["kids", "pre-teens", "teens", "adults"], "description": "Target age/level group" },
+        "title": { "type": "string", "description": "Course display title" },
+        "ageRange": { "type": "string", "description": "Ages target segment" },
+        "description": { "type": "string", "description": "Brief course description" },
+        "longDescription": { "type": "string", "description": "Detailed course curriculum description" },
+        "modalities": { "type": "array", "description": "Supported learning modalities (e.g., Presencial, Online)" },
+        "scheduleOverview": { "type": "string", "description": "Summary of schedule info" },
+        "level": { "type": "string", "description": "Standard CEFR or academic level equivalent" },
+        "duration": { "type": "string", "description": "Length of the course (e.g., Anual)" },
+        "image": { "type": "string", "description": "Base64 string or URL of course image" },
+        "highlights": { "type": "array", "description": "Distinct highlights or benefits of the level" },
+        "cuposTotales": { "type": "number", "description": "Maximum enrollment quota" },
+        "cuposConfirmados": { "type": "number", "description": "Current confirmed enrollments" },
+        "cuposDisponibles": { "type": "number", "description": "Available remaining positions" },
+        "price": { "type": "number", "description": "Cost / price per enrollment" },
+        "active": { "type": "boolean", "description": "Whether this course is visible to visitors" }
+      },
+      "required": ["id", "category", "title", "description", "longDescription", "image", "level", "duration"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "Specific timeslot or commission for a course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID for the schedule commission" },
+        "course": { "type": "string", "description": "Associated course name/title" },
+        "category": { "type": "string", "enum": ["kids", "pre-teens", "teens", "adults"], "description": "Target category segment" },
+        "days": { "type": "string", "description": "Days of the week (e.g. Lunes y Miércoles)" },
+        "time": { "type": "string", "description": "Hours (e.g. 18:30 a 20:00)" },
+        "modality": { "type": "string", "enum": ["Presencial", "Online/Híbrido", "Blended"], "description": "Learning delivery method" },
+        "room": { "type": "string", "description": "Assigned classroom or Zoom ID" },
+        "active": { "type": "boolean", "description": "Active status of the commission" },
+        "courseId": { "type": "string", "description": "ID of the associated Course entity" }
+      },
+      "required": ["id", "course", "category", "days", "time", "modality", "room", "courseId"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Public photo/news gallery entry for AEI history and context",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID of the photo card" },
+        "title": { "type": "string", "description": "Photo/event title" },
+        "category": { "type": "string", "enum": ["Clases", "Graduaciones", "Eventos", "Institucional"], "description": "Context category" },
+        "image": { "type": "string", "description": "Base64 or external url of image" },
+        "description": { "type": "string", "description": "Brief description of event" },
+        "date": { "type": "string", "description": "Date occurred or posted" },
+        "visible": { "type": "boolean", "description": "Public visibility" }
+      },
+      "required": ["id", "title", "category", "image", "description", "date"]
+    },
+    "Book": {
+      "title": "Book",
+      "description": "Educational reading or workbook material for student workspace",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique book identifier" },
+        "title": { "type": "string", "description": "Title of book/work" },
+        "author": { "type": "string", "description": "Author or publisher" },
+        "level": { "type": "string", "description": "Academic level alignment" },
+        "downloadUrl": { "type": "string", "description": "Secure file transfer link" },
+        "coverImage": { "type": "string", "description": "Cover asset or generic placeholder pattern" },
+        "active": { "type": "boolean", "description": "Material availability status" }
+      },
+      "required": ["id", "title", "author", "level"]
+    },
+    "Enrollment": {
+      "title": "Enrollment",
+      "description": "Official pre-inscription record for a course commission",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique enrollment ID" },
+        "studentName": { "type": "string", "description": "Full name of candidate/student" },
+        "courseId": { "type": "string", "description": "Associated course ID" },
+        "commission": { "type": "string", "description": "Assigned commission details" },
+        "status": { "type": "string", "enum": ["lead", "preinscripcion", "pago_pendiente", "pendiente_validacion", "confirmada", "cancelada", "rechazada"], "description": "Stage in the dynamic queue" },
+        "paymentMethod": { "type": "string", "enum": ["Efectivo", "Transferencia", "Tarjeta"], "description": "Selected checkout pathway" },
+        "receiptUrl": { "type": "string", "description": "Reference ticket or bank slip image" },
+        "amount": { "type": "number", "description": "Invoice value processed" },
+        "date": { "type": "string", "description": "ISO timestamp for sign-up" },
+        "phone": { "type": "string", "description": "Contact cellular digits" },
+        "email": { "type": "string", "description": "Signee electronic mail" },
+        "age": { "type": "string", "description": "Age bracket or age of applicant" }
+      },
+      "required": ["id", "studentName", "courseId", "commission", "status", "paymentMethod", "amount", "date"]
+    },
+    "ContactLead": {
+      "title": "ContactLead",
+      "description": "Potential student message or brief connection coordinate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Lead identifier" },
+        "name": { "type": "string", "description": "Sender user representation" },
+        "phone": { "type": "string", "description": "Contact cellular digits" },
+        "email": { "type": "string", "description": "Contact email" },
+        "message": { "type": "string", "description": "Content of request" },
+        "source": { "type": "string", "enum": ["formulario_contacto"], "description": "Interface channel" },
+        "status": { "type": "string", "enum": ["nuevo", "contactado", "cerrado"], "description": "Clerk disposition status" },
+        "date": { "type": "string", "description": "ISO creation date" }
+      },
+      "required": ["id", "name", "phone", "message", "source", "status", "date"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Central identity properties document",
+      "type": "object",
+      "properties": {
+        "address": { "type": "string", "description": "Street location" },
+        "phone": { "type": "string", "description": "Official voice contact" },
+        "whatsapp": { "type": "string", "description": "Direct WhatsApp line" },
+        "email": { "type": "string", "description": "Official email address" },
+        "web": { "type": "string", "description": "Front URL domain" },
+        "facebook": { "type": "string", "description": "Facebook profile" },
+        "instagram": { "type": "string", "description": "Instagram handle" },
+        "ctaText": { "type": "string", "description": "Main enrollment text badge" },
+        "campaignStatus": { "type": "string", "description": "Promotional season category banner" },
+        "heroTitle": { "type": "string", "description": "Custom Hero Title" },
+        "heroSubtitle": { "type": "string", "description": "Custom Hero Subtitle" },
+        "heroBadge": { "type": "string", "description": "Custom Hero Badge text" },
+        "heroCtaPrimary": { "type": "string", "description": "Primary button action description" },
+        "heroCtaSecondary": { "type": "string", "description": "Secondary button action description" },
+        "aboutTitle": { "type": "string", "description": "About sections title" },
+        "aboutDescription": { "type": "string", "description": "Institutional methodology intro" },
+        "aboutMission": { "type": "string", "description": "Core educational mission statement" },
+        "aboutMethodology": { "type": "string", "description": "Immersive method overview text" },
+        "aboutAmericanFocus": { "type": "string", "description": "Bilingual / American custom accent note" },
+        "adminHours": { "type": "string", "description": "Working schedule hours in secretary desk" },
+        "googleMapsLink": { "type": "string", "description": "Embedded center directions map coordinates link" },
+        "ctaCampaignText": { "type": "string", "description": "Campaign button call to action" },
+        "ctaEnrollmentStatus": { "type": "string", "description": "Active vacancies indicators" },
+        "ctaDiscountMessage": { "type": "string", "description": "Promotion discount labels" },
+        "minVirtualAttendancePercent": { "type": "number", "description": "Minimum percentage to register attendance for virtual courses" },
+        "minModuleProgressPercent": { "type": "number", "description": "Minimum percentage required to unlock next modules" },
+        "unpaidFeesPolicyText": { "type": "string", "description": "Official terms regarding payments delay" }
+      },
+      "required": ["address", "phone", "whatsapp", "email"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student academic history and personal ledger",
+      "type": "object",
+      "properties": {
+        "idMatricula": { "type": "string" },
+        "studentName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "age": { "type": "number" },
+        "dni": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "courseId": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "enrollmentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["activo", "inactivo"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["idMatricula", "studentName", "lastName", "dni", "email", "courseId", "status"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Record of student class attendance (manual, zoom, or interactive virtual)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string", "enum": ["presente", "ausente", "justificada", "clase_incompleta"] },
+        "notes": { "type": "string" },
+        "attendanceType": { "type": "string" },
+        "time": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "moduleTitle": { "type": "string" },
+        "progressPercentage": { "type": "number" }
+      },
+      "required": ["id", "studentId", "courseId", "date", "status"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Official financial installment record of a matriculated student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "month": { "type": "string" },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["pagada", "impaga", "vencida", "comprobante_subido"] },
+        "paymentMethod": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "paidAt": { "type": "string" },
+        "enrollmentId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "rejectionReason": { "type": "string" }
+      },
+      "required": ["id", "studentId", "courseId", "month", "amount", "dueDate", "status"]
+    },
+    "Normativa": {
+      "title": "Normativa",
+      "description": "Institutional regulation displayed to students and teachers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "order": { "type": "number" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "order", "title", "description", "category", "active"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Active educator profile assigned to AEI courses",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nombre": { "type": "string" },
+        "apellido": { "type": "string" },
+        "dni": { "type": "string" },
+        "email": { "type": "string" },
+        "telefono": { "type": "string" },
+        "especialidad": { "type": "string" },
+        "cursosAsignados": { "type": "array" },
+        "horariosAsignados": { "type": "string" },
+        "observacionesInternas": { "type": "string" },
+        "usuarioDeAcceso": { "type": "string" },
+        "contrasenaDeAcceso": { "type": "string" },
+        "activo": { "type": "boolean" },
+        "modalidad": { "type": "string" }
+      },
+      "required": ["id", "nombre", "apellido", "dni", "email", "usuarioDeAcceso", "contrasenaDeAcceso", "activo"]
+    },
+    "TeacherPlan": {
+      "title": "TeacherPlan",
+      "description": "Class planning logs loaded by professors for administrative audits",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "fecha": { "type": "string" },
+        "moduloUnidad": { "type": "string" },
+        "objetivo": { "type": "string" },
+        "materiales": { "type": "string" },
+        "actividad": { "type": "string" },
+        "tarea": { "type": "string" },
+        "estadoObjetivo": { "type": "string", "enum": ["cumplido", "parcialmente_cumplido", "no_cumplido"] },
+        "observacion": { "type": "string" },
+        "incidenciaReportada": { "type": "string" }
+      },
+      "required": ["id", "teacherId", "courseId", "fecha", "moduloUnidad", "objetivo", "estadoObjetivo"]
+    },
+    "TeacherEvaluation": {
+      "title": "TeacherEvaluation",
+      "description": "Quizzes and written exams loaded with student grades and feedback",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string" },
+        "fileUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "adminNotes": { "type": "string" },
+        "grades": { "type": "object" }
+      },
+      "required": ["id", "teacherId", "courseId", "title", "type", "date", "status", "grades"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Officially issued academic diploma or final course credentials",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "title": { "type": "string" },
+        "issueDate": { "type": "string" },
+        "certificateCode": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["id", "studentId", "courseId", "title", "issueDate", "certificateCode", "status"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Collection of courses in the academy"
+    },
+    "/schedules/{scheduleId}": {
+      "schema": "ScheduleItem",
+      "description": "Collection of learning commissions / schedule blocks"
+    },
+    "/gallery_items/{galleryItemId}": {
+      "schema": "GalleryItem",
+      "description": "Historical context pictures and events"
+    },
+    "/books/{bookId}": {
+      "schema": "Book",
+      "description": "Digital syllabus workbooks in the library module"
+    },
+    "/enrollments/{enrollmentId}": {
+      "schema": "Enrollment",
+      "description": "Pre-inscriptions list queue database"
+    },
+    "/contact_leads/{contactLeadId}": {
+      "schema": "ContactLead",
+      "description": "Form entries submitted by prospective clients"
+    },
+    "/settings/site_settings": {
+      "schema": "SiteSettings",
+      "description": "Central identity properties document"
+    },
+    "/student_records/{idMatricula}": {
+      "schema": "StudentRecord",
+      "description": "Active registered academic student profiles"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "AttendanceRecord",
+      "description": "Class session attendance logs"
+    },
+    "/payments/{paymentId}": {
+      "schema": "PaymentRecord",
+      "description": "Student monthly fees payment trackers"
+    },
+    "/normativas/{normativaId}": {
+      "schema": "Normativa",
+      "description": "Academy regulations and rule sets"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Faculty staff teacher records"
+    },
+    "/teacher_plans/{planId}": {
+      "schema": "TeacherPlan",
+      "description": "Daily teaching plan outlines"
+    },
+    "/teacher_evaluations/{evaluationId}": {
+      "schema": "TeacherEvaluation",
+      "description": "Grades and test scores archives"
+    },
+    "/certificates/{certificateId}": {
+      "schema": "Certificate",
+      "description": "Graduate certificates metadata"
+    }
+  }
+}

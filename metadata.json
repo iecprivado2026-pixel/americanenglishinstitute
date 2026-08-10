@@ -1,0 +1,6 @@
+{
+  "name": "American English Institute",
+  "description": "Sitio web oficial y campus digital interactivo de American English Institute (Paraná, Argentina) - Est. 1990.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
